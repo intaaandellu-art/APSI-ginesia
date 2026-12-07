@@ -1,21 +1,30 @@
+@php
+$u=auth()->user(); $role=$u->role;
+$ro=['pelanggan'=>'Pelanggan','teknisi'=>'Teknisi','admin'=>'Administrator','superadmin'=>'Super Admin'][$role];
+$ik=['home'=>'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>','wifi'=>'<path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1"/>',
+'bill'=>'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>','job'=>'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 2h6v4H9zM9 12h6M9 16h4"/>',
+'list'=>'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>','chart'=>'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+'doc'=>'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>','users'=>'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 5a3.5 3.5 0 010 7M22 20c0-2.5-1.5-4.5-4-5.5"/>'];
+$n=fn($rt,$lb,$ic,$act)=>'<a href="'.route($rt).'" class="'.(request()->routeIs(...$act)?'on':'').'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'.$ik[$ic].'</svg>'.$lb.'</a>';
+$ini=collect(explode(' ',$u->name))->take(2)->map(fn($w)=>strtoupper(mb_substr($w,0,1)))->join('');
+@endphp
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ginesia</title><style>
-:root{--m:#8b0d1f;--r:#c8102e;--bg:#fff7f7}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);display:flex;min-height:100vh;color:#333}
-aside{width:255px;background:var(--m);color:#fff;padding:30px 15px;display:flex;flex-direction:column}aside h1{margin:0 16px}aside small{margin:4px 16px 24px;opacity:.8}
-aside a{color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;margin-bottom:4px}aside a.on{background:#fff;color:var(--m);font-weight:600}
-main{flex:1;padding:30px 32px}h2{color:var(--m)}.card{background:#fff;border:1px solid #ecd5d8;border-radius:14px;padding:18px;margin-bottom:16px}
-main a{color:var(--m)}main a:visited{color:var(--m)}main a.btn{color:#fff}
-input,select,textarea{width:100%;padding:10px;border:1px solid #c9b3b7;border-radius:8px;margin:4px 0 12px}.btn{background:var(--r);color:#fff;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #f0e0e2}.err{color:var(--r)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.ico{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:8px;color:var(--m);background:#fdecee;margin-right:4px}main a.ico:hover{background:var(--r);color:#fff}
-.out{width:100%;background:transparent;border:1px solid #fff;color:#fff;padding:12px;border-radius:10px;cursor:pointer;font:inherit}.out:hover,.out:focus,.out:active{background:rgba(255,255,255,.18);color:#fff;outline:none}
-.btn:hover,.btn:focus,.btn:active{background:#a30d25;color:#fff;outline:none}button{font-family:inherit}@media(max-width:700px){body{flex-direction:column}aside{width:100%}}</style></head><body>
-@php $role=auth()->user()->role; $on=fn(...$r)=>request()->routeIs(...$r)?'on':''; @endphp
-<aside><h1>Ginesia</h1><small>{{ auth()->user()->name }} · {{ ['pelanggan'=>'Pelanggan','teknisi'=>'Teknisi','admin'=>'Administrator','superadmin'=>'Super Admin'][$role] }}</small>
-<a href="{{ route('beranda') }}" class="{{ $on('beranda') }}">Beranda</a>
-@if($role=='pelanggan')<a href="{{ route('daftar') }}" class="{{ $on('daftar*') }}">Daftar Pemasangan</a><a href="{{ route('tagihan') }}" class="{{ $on('tagihan','bayar*') }}">Tagihan</a>@endif
-@if($role=='teknisi')<a href="{{ route('teknisi.index') }}" class="{{ $on('teknisi.*') }}">Pemasangan</a>@endif
-@if(in_array($role,['admin','superadmin']))<a href="{{ route('admin.regs') }}" class="{{ $on('admin.reg*') }}">Data Pendaftaran</a><a href="{{ route('admin.reports') }}" class="{{ $on('admin.reports') }}">Rekap Laporan</a><a href="{{ route('admin.contracts') }}" class="{{ $on('admin.contracts*') }}">Kontrak</a>@endif
-@if($role=='superadmin')<a href="{{ route('admin.users') }}" class="{{ $on('admin.users*') }}">Pengguna</a>@endif
-<form method="post" action="{{ route('logout') }}" style="margin-top:auto">@csrf<button class="out">Keluar</button></form></aside>
-<main>@yield('content')</main></body></html>
+<title>Ginesia</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/ginesia.css') }}"></head><body>
+<aside class="side"><div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 9a14 14 0 0119 0M6 12.8a9 9 0 0112 0M9.4 16.4a4 4 0 015.2 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg></span><div><b>Ginesia</b><small>PT Giga Network Indonesia</small></div></div>
+<nav>{!! $n('beranda','Beranda','home',['beranda']) !!}
+@if($role=='pelanggan'){!! $n('daftar','Daftar Pemasangan','wifi',['daftar*']) !!}{!! $n('tagihan','Tagihan','bill',['tagihan','bayar*']) !!}@endif
+@if($role=='teknisi'){!! $n('teknisi.index','Pemasangan','job',['teknisi.*']) !!}@endif
+@if(in_array($role,['admin','superadmin'])){!! $n('admin.regs','Data Pendaftaran','list',['admin.reg*']) !!}{!! $n('admin.reports','Rekap Laporan','chart',['admin.reports']) !!}{!! $n('admin.contracts','Kontrak','doc',['admin.contract*']) !!}@endif
+@if($role=='superadmin'){!! $n('admin.users','Pengguna','users',['admin.users*']) !!}@endif</nav>
+<div class="me"><span class="av">{{ $ini }}</span><div><b>{{ $u->name }}</b><small>{{ $ro }}</small></div></div>
+<form method="post" action="{{ route('logout') }}">@csrf<button class="out">Keluar</button></form></aside>
+<div class="wrap"><header class="top"><span>{{ now()->translatedFormat('l, d F Y') }}</span><span class="chip">{{ $ro }}</span></header>
+<main>@yield('content')</main><footer>© {{ date('Y') }} PT Giga Network Indonesia · Cianjur</footer></div>
+<script>
+const M={'Menunggu':'warn','Belum dinilai':'gray','Disetujui':'info','Dikerjakan':'info','Selesai':'ok','Layak':'ok','Tidak layak':'bad','Lunas':'ok','Belum dibayar':'warn','Aktif':'ok','Berhasil':'ok','Gagal':'bad','Ditolak':'bad','Tidak diperpanjang':'gray'};
+const K=Object.keys(M).sort((a,b)=>b.length-a.length);
+document.querySelectorAll('td').forEach(td=>{if(td.children.length)return;const t=td.textContent.trim();
+ const k=K.find(k=>t===k||t.startsWith(k+' ('));if(!k)return;
+ td.innerHTML='<span class="badge '+M[k]+'">'+k+'</span>'+(t===k?'':' <small>'+t.slice(k.length+1)+'</small>');});
+</script></body></html>

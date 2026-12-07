@@ -1,8 +1,13 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Masuk - Ginesia</title><style>body{font-family:Inter,sans-serif;background:#fff7f7;display:flex;justify-content:center;padding:60px}
-.b{background:#8b0d1f;color:#fff;padding:40px;border-radius:16px 0 0 16px;width:320px}.f{background:#fff;padding:40px;border-radius:0 16px 16px 0;width:340px}
-input{width:100%;padding:10px;margin:4px 0 14px;border:1px solid #c9b3b7;border-radius:8px}button{background:#c8102e;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;cursor:pointer;font:inherit}button:hover,button:focus,button:active{background:#a30d25;color:#fff;outline:none}.e{color:#c8102e}</style></head><body>
-<div class="f"><h2>Masuk</h2><p>Isi akun Anda. Menu akan menyesuaikan peran.</p>@error('email')<p class="e">{{ $message }}</p>@enderror
-<form method="post">@csrf<label>Nama pengguna (surel)</label><input type="email" name="email" value="{{ old('email') }}" placeholder="nama@contoh.com">
-<label>Kata sandi</label><input type="password" name="password" placeholder="Masukkan kata sandi"><button>Masuk</button></form>
-<p>Belum berlangganan? <a href="/buat-akun">Buat akun dan daftar pemasangan</a></p></div>
-<div class="b"><h1>Ginesia</h1><p>Pendaftaran, pemasangan, tagihan, dan kontrak dalam satu aplikasi.</p><ul><li>Daftar pemasangan Wi-Fi secara daring</li><li>Pantau tagihan dan pengingat pembayaran</li><li>Kelayakan lokasi dihitung otomatis dengan metode TOPSIS</li></ul><small>PT Giga Network Indonesia · Cianjur</small></div></body></html>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masuk - Ginesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{{ asset('css/ginesia.css') }}"></head>
+<body class="auth-body" style="display:block"><div class="auth">
+<section class="hero"><svg class="arcs" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M10 70a110 110 0 01180 0M35 100a72 72 0 01130 0M62 130a36 36 0 0176 0"/><circle cx="100" cy="160" r="5" fill="#fff"/></svg>
+<div class="nm"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 9a14 14 0 0119 0M6 12.8a9 9 0 0112 0M9.4 16.4a4 4 0 015.2 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg></span>Ginesia</div>
+<div style="position:relative"><h1>Wi-Fi rumah terpasang, tagihan terpantau.</h1><p>Daftar pemasangan, cek status survei lokasi, dan bayar tagihan bulanan dalam satu aplikasi.</p>
+<ul><li><i>✓</i>Daftar pemasangan Wi-Fi secara daring</li><li><i>✓</i>Pantau tagihan dan pengingat pembayaran</li><li><i>✓</i>Kelayakan lokasi dihitung otomatis dengan metode TOPSIS</li></ul></div>
+<small>PT Giga Network Indonesia · Cianjur</small></section>
+<section class="formside"><div class="fbox"><h2>Masuk</h2><p>Isi akun Anda. Menu akan menyesuaikan peran.</p>
+@error('email')<div class="alert">{{ $message }}</div>@enderror
+<form method="post">@csrf<label>Nama pengguna (surel)</label><input type="email" name="email" value="{{ old('email') }}" placeholder="nama@contoh.com" autofocus>
+<label>Kata sandi</label><input type="password" name="password" placeholder="Masukkan kata sandi"><button class="btn">Masuk</button></form>
+<p style="margin-top:20px;color:var(--mut);font-size:14px">Belum berlangganan? <a href="/buat-akun"><b>Buat akun dan daftar pemasangan</b></a></p></div></section></div></body></html>
