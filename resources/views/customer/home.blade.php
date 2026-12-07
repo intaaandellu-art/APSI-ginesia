@@ -1,0 +1,5 @@
+@extends('layout')@section('content')<h2>Beranda</h2><p>Selamat datang, {{ auth()->user()->name }}.</p><div class="grid">
+<div class="card"><b>Pendaftaran terakhir</b><p>{{ $reg->install_address ?? 'Belum ada' }}</p>@if($reg)<b>{{ $reg->status }}</b><br><small>Didaftarkan {{ $reg->created_at->translatedFormat('d F Y') }}</small>@endif</div>
+<div class="card"><b>Tagihan aktif</b>@if($invoice)<h3>Rp {{ number_format($invoice->amount,0,',','.') }}</h3><small>Jatuh tempo {{ $invoice->due_date->translatedFormat('d F Y') }}</small><br><a class="btn" href="{{ route('tagihan') }}">Bayar sekarang</a>@else<p>Tidak ada.</p>@endif</div>
+<div class="card"><b>Kontrak</b>@if($contract)<p>{{ $contract->start_date->translatedFormat('d F Y') }} sampai {{ $contract->end_date->translatedFormat('d F Y') }}</p><b>{{ $contract->status }}</b>@endif</div></div>
+<div class="card"><table><tr><th>Periode</th><th>Jumlah</th><th>Jatuh tempo</th><th>Status</th></tr>@foreach($invoices as $i)<tr><td>{{ $i->period }}</td><td>Rp {{ number_format($i->amount,0,',','.') }}</td><td>{{ $i->due_date->format('d M Y') }}</td><td>{{ $i->status }}</td></tr>@endforeach</table></div>@endsection

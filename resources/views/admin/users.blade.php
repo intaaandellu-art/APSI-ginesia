@@ -1,0 +1,2 @@
+@extends('layout')@section('content')<h2>Kelola Pengguna</h2><p>Tambah atau perbarui akun dan perannya.</p><a class="btn" href="{{ route('admin.users.create') }}">Tambah pengguna</a><div class="card" style="margin-top:16px"><table><tr><th>Nama</th><th>Surel</th><th>Peran</th><th></th></tr>
+@foreach($users as $u)<tr><td>{{ $u->name }}</td><td>{{ $u->email }}</td><td>{{ $u->role }}</td><td><a href="{{ route('admin.users.edit',$u) }}">Ubah</a></td></tr>@endforeach</table></div>@endsection

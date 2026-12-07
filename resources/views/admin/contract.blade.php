@@ -1,0 +1,4 @@
+@extends('layout')@section('content')<h2>Tinjau Kontrak</h2><h3>{{ $c->user->name }}</h3><div class="card"><b>Data kontrak</b><p>Mulai {{ $c->start_date->translatedFormat('d F Y') }}<br>Berakhir {{ $c->end_date->translatedFormat('d F Y') }}<br>Status {{ $c->status }}</p></div>
+<div class="card"><b>Riwayat pembayaran</b><table>@foreach($c->invoices as $i)<tr><td>{{ $i->period }}</td><td>Rp {{ number_format($i->amount,0,',','.') }}</td><td>{{ $i->status }}</td></tr>@endforeach</table></div>
+<div class="card"><b>Keputusan</b><p>Jika diperpanjang, masa kontrak bertambah 12 bulan dan pelanggan diberi tahu lewat WhatsApp.</p><form method="post" action="{{ route('admin.contract.decide',$c) }}">@csrf
+<button class="btn" name="keputusan" value="perpanjang">Perpanjang</button> <button class="btn" name="keputusan" value="tidak" style="background:#999">Tidak diperpanjang</button> <a href="{{ route('admin.contracts') }}">Kembali</a></form></div>@endsection

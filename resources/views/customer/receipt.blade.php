@@ -1,0 +1,2 @@
+@extends('layout')@section('content')<h2>Bukti Pembayaran</h2><div class="card">Nomor transaksi {{ $p->trx_number }}<p>{{ $p->status=='Berhasil'?'Pembayaran berhasil dan tagihan berstatus lunas.':'Pembayaran gagal.' }}</p>
+Periode {{ $p->invoice->period }}<br>Jumlah Rp {{ number_format($p->amount,0,',','.') }}<br>Metode {{ $p->method }}<br>Tanggal bayar {{ $p->paid_at?->translatedFormat('d F Y') ?? '-' }}<br>Status {{ $p->status }}</div><a class="btn" href="{{ route('tagihan') }}">Kembali ke tagihan</a>@endsection

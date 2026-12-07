@@ -1,0 +1,5 @@
+@extends('layout')@section('content')<h2>Status Kelayakan</h2><p>{{ $reg->user->name }} - {{ $reg->install_address }}</p>
+@if($res)<div class="card"><h1>{{ number_format($res['c'],3,',','.') }} {{ $reg->feasibility }}</h1>D+ = {{ $res['dplus'] }} · D- = {{ $res['dminus'] }} · batas layak 0,50
+<table><tr><th>Kriteria</th><th>Jenis</th><th>Bobot</th><th>Nilai</th><th>Terbobot (v)</th><th>Ideal +</th><th>Ideal -</th></tr>@foreach($res['rows'] as $x)<tr><td>{{ $x['k'] }}</td><td>{{ ucfirst($x['type']) }}</td><td>{{ $x['w'] }}</td><td>{{ $x['nilai'] }}</td><td>{{ round($x['v'],3) }}</td><td>{{ round($x['ip'],3) }}</td><td>{{ round($x['in'],3) }}</td></tr>@endforeach</table></div>@endif
+<form method="post">@csrf<select name="status">@foreach(['Menunggu','Dikerjakan','Selesai'] as $s)<option @selected($reg->status==$s)>{{ $s }}</option>@endforeach</select><button class="btn">Simpan status</button></form>
+<a href="{{ route('teknisi.index') }}">Kembali ke daftar pemasangan</a> · <a href="{{ route('teknisi.nilai',$reg) }}">Nilai ulang</a>@endsection

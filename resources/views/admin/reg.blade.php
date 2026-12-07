@@ -1,0 +1,4 @@
+@extends('layout')@section('content')<h2>Periksa Pendaftaran</h2><h3>{{ $reg->user->name }}</h3><div class="card"><b>Data pelanggan</b><p>NIK {{ $reg->nik }}<br>Nomor HP {{ $reg->phone }}<br>Alamat KTP {{ $reg->ktp_address }}<br><a href="{{ asset('storage/'.$reg->ktp_photo) }}" target="_blank">Buka foto KTP</a></p></div>
+<div class="card"><b>Data pendaftaran dan lokasi</b><p>Alamat pemasangan {{ $reg->install_address }}<br>Lintang {{ $reg->lat }}<br>Bujur {{ $reg->lng }}</p>
+<form method="post" action="{{ route('admin.reg.update',$reg) }}">@csrf<label>Status pendaftaran</label><select name="status">@foreach(['Menunggu','Disetujui','Ditolak'] as $s)<option @selected($reg->status==$s)>{{ $s }}</option>@endforeach</select>
+<small>Saat disetujui, kontrak dan tagihan pertama dibuat otomatis.</small><br><button class="btn">Simpan</button> <a href="{{ route('admin.regs') }}">Kembali</a></form></div>@endsection

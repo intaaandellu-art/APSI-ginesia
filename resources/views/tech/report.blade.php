@@ -1,0 +1,3 @@
+@extends('layout')@section('content')<h2>Laporan Pemasangan</h2><p>{{ $reg->user->name }} - {{ $reg->install_address }}</p><div class="card"><form method="post">@csrf
+<label>Tanggal laporan</label><input type="date" name="report_date" value="{{ $report->report_date ?? now()->toDateString() }}"><label>Isi laporan</label><textarea name="content" rows="4">{{ $report->content ?? '' }}</textarea>
+<label>Data perangkat (merek, nomor seri)</label><input name="device_data" value="{{ $report->device_data ?? '' }}"><button class="btn">Simpan laporan</button> <a href="{{ route('teknisi.index') }}">Kembali</a></form></div>@endsection

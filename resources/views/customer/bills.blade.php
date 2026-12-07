@@ -1,0 +1,5 @@
+@extends('layout')@section('content')<h2>Tagihan dan Pembayaran</h2><p>Bayar lewat Gerbang Pembayaran, pantau pengingat dan kontrak.</p>
+<div class="card"><b>Tagihan aktif</b>@if($invoice)<h3>Rp {{ number_format($invoice->amount,0,',','.') }}</h3><p>Periode {{ $invoice->period }} · jatuh tempo {{ $invoice->due_date->translatedFormat('d F Y') }}</p>
+<form method="post" action="{{ route('bayar',$invoice) }}">@csrf<label>Metode pembayaran</label><select name="method"><option>QRIS</option></select><button class="btn">Bayar sekarang</button></form>@else<p>Tidak ada tagihan.</p>@endif</div>
+<div class="card"><b>Kontrak</b><p>@if($contract){{ $contract->start_date->translatedFormat('d F Y') }} sampai {{ $contract->end_date->translatedFormat('d F Y') }} · {{ $contract->status }}@endif</p></div>
+<div class="card"><table><tr><th>Periode</th><th>Jumlah</th><th>Jatuh tempo</th><th>Status</th></tr>@foreach($invoices as $i)<tr><td>{{ $i->period }}</td><td>Rp {{ number_format($i->amount,0,',','.') }}</td><td>{{ $i->due_date->format('d M Y') }}</td><td>{{ $i->status }}</td></tr>@endforeach</table></div>@endsection

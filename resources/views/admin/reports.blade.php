@@ -1,0 +1,4 @@
+@extends('layout')@section('content')<h2>Rekap Laporan Pemasangan</h2><p>Pilih periode, periksa rekapitulasi, lalu unduh jika perlu.</p>
+<form class="card" method="get"><div class="grid"><div><label>Dari</label><input type="date" name="from" value="{{ $from }}"></div><div><label>Sampai</label><input type="date" name="to" value="{{ $to }}"></div></div>
+<button class="btn">Tampilkan rekap</button> <button class="btn" name="csv" value="1" style="background:#555">Unduh (CSV)</button></form>
+<div class="card"><table><tr><th>Tanggal</th><th>Pelanggan</th><th>Teknisi</th><th>Status</th><th>Isi laporan</th></tr>@foreach($rows as $x)<tr><td>{{ $x->report_date }}</td><td>{{ $x->registration->user->name }}</td><td>{{ $x->technician->name }}</td><td>{{ $x->registration->status }}</td><td>{{ $x->content }}</td></tr>@endforeach</table></div>@endsection

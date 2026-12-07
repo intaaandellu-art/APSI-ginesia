@@ -1,0 +1,4 @@
+@extends('layout')@section('content')<h2>Beranda</h2><p>Selamat datang, {{ auth()->user()->name }}.</p><div class="grid">
+<div class="card">Pendaftaran menunggu<h2>{{ $pending }}</h2><a href="{{ route('admin.regs') }}">Periksa</a></div><div class="card">Kontrak hampir berakhir<h2>{{ $expiring }}</h2><a href="{{ route('admin.contracts') }}">Tinjau</a></div>
+<div class="card">Laporan bulan ini<h2>{{ $reports }}</h2><a href="{{ route('admin.reports') }}">Rekap</a></div>@if(auth()->user()->role=='superadmin')<div class="card">Pengguna<h2>{{ $users }}</h2><a href="{{ route('admin.users') }}">Kelola</a></div>@endif</div>
+<div class="card"><table><tr><th>Tanggal</th><th>Pelanggan</th><th>Alamat pemasangan</th><th>Status</th></tr>@foreach($regs as $r)<tr><td>{{ $r->created_at->format('d M Y') }}</td><td>{{ $r->user->name }}</td><td>{{ $r->install_address }}</td><td>{{ $r->status }}</td></tr>@endforeach</table></div>@endsection
