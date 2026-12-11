@@ -14,7 +14,7 @@ $ini=collect(explode(' ',$u->nama))->take(2)->map(fn($w)=>strtoupper(mb_substr($
 <link rel="stylesheet" href="{{ asset('css/ginesia.css') }}"></head><body>
 <aside class="side"><div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 9a14 14 0 0119 0M6 12.8a9 9 0 0112 0M9.4 16.4a4 4 0 015.2 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg></span><div><b>Ginesia</b><small>PT Giga Network Indonesia</small></div></div>
 <nav>{!! $n('beranda','Beranda','home',['beranda']) !!}
-@if($role=='pelanggan'){!! $n('daftar','Daftar Pemasangan','wifi',['daftar*']) !!}{!! $n('tagihan','Tagihan','bill',['tagihan','bayar*']) !!}@endif
+@if($role=='pelanggan'){!! $n('daftar','Daftar Pemasangan','wifi',['daftar*']) !!}{!! $n('tagihan','Tagihan','bill',['tagihan','bayar*','pembayaran*']) !!}@endif
 @if($role=='teknisi'){!! $n('teknisi.index','Pemasangan','job',['teknisi.*']) !!}@endif
 @if(in_array($role,['admin','superadmin'])){!! $n('admin.regs','Data Pendaftaran','list',['admin.reg*']) !!}{!! $n('admin.reports','Rekap Laporan','chart',['admin.reports']) !!}{!! $n('admin.contracts','Kontrak','doc',['admin.contract*']) !!}@endif
 @if($role=='superadmin'){!! $n('admin.users','Pengguna','users',['admin.users*']) !!}{!! $n('admin.kriteria','Kriteria Kelayakan','tune',['admin.kriteria*']) !!}@endif</nav>

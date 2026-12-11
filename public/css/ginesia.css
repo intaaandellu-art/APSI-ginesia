@@ -63,3 +63,17 @@ a.btn,a.btn:visited{color:#fff}.btn:hover,.btn:focus-visible,.btn:active{backgro
 @media(max-width:900px){.auth{grid-template-columns:1fr}.hero{padding:34px 26px}.hero h1{font-size:28px}}
 @media(max-width:820px){body{flex-direction:column}.side{width:100%;height:auto;position:static;padding:16px}.side nav{flex-direction:row;flex-wrap:wrap}.side:after{display:none}.top,main,footer{padding-left:18px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* pembayaran simulasi */
+.sim{background:#fff1d6;color:#8a5a00;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.4px;vertical-align:middle}
+.metode{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start}
+.qris{text-align:center}.qris img{max-width:280px;width:100%;border-radius:12px;border:1px solid var(--line)}
+.nomor{font-size:30px;font-weight:800;letter-spacing:1.5px;color:var(--m);margin:6px 0 2px}
+.rinci{display:grid;grid-template-columns:150px 1fr;row-gap:8px;font-size:14.5px}.rinci span{color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(36,26,31,.55);display:grid;place-items:center;z-index:50;padding:20px}
+.modal .box{background:#fff;border-radius:20px;padding:30px 28px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:pop .22s ease}
+.modal .x{width:68px;height:68px;border-radius:50%;background:#fde3e6;color:#c8102e;display:grid;place-items:center;margin:0 auto 12px;font-size:34px;font-weight:800}
+.modal h3{font-size:22px;margin:0 0 8px;color:var(--ink)}.modal p{margin:0 0 10px;color:#4a3b40;font-size:14.5px;line-height:1.5}
+.modal .aksi{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}.modal .aksi form{margin:0}
+.modal .tutup{background:none;border:0;color:var(--mut);cursor:pointer;font:600 13px inherit;margin-top:6px}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}

@@ -1,6 +1,6 @@
 <?php
 namespace App\Http\Controllers;
-use App\Models\{Pelanggan,Pendaftaran,Tagihan,Pembayaran}; use Illuminate\Http\Request; use Illuminate\Support\Str;
+use App\Models\{Pelanggan,Pendaftaran,Tagihan,Pembayaran}; use App\Services\MetodePembayaran; use Illuminate\Http\Request; use Illuminate\Support\Str; use Illuminate\Validation\Rule;
 class CustomerController extends Controller {
   private function milik($pelanggan){ abort_unless($pelanggan && $pelanggan->id_pengguna === auth()->id(), 403); }
   function regForm(){ return view('customer.register', ['pel'=>auth()->user()->pelanggan]); }
@@ -24,19 +24,36 @@ class CustomerController extends Controller {
     $semua = $pel ? $pel->tagihan()->orderByDesc('tagihan.periode')->get() : collect();
     $aktif = $semua->where('status_tagihan','!=','Lunas')->sortBy('jatuh_tempo')->first();
     $kontrak = $pel ? $pel->kontrak()->latest('id_kontrak')->first() : null;
-    return view('customer.bills', compact('semua','aktif','kontrak'));
+    $grup = MetodePembayaran::grup();
+    return view('customer.bills', compact('semua','aktif','kontrak','grup'));
   }
   function pay(Request $r, Tagihan $tagihan){
     $this->milik($tagihan->kontrak->pelanggan);
-    $p = Pembayaran::create(['id_tagihan'=>$tagihan->id_tagihan,'metode'=>$r->input('method','QRIS'),'jumlah_bayar'=>$tagihan->jumlah,
+    abort_if($tagihan->status_tagihan === 'Lunas', 422, 'Tagihan ini sudah lunas.');
+    $d = $r->validate(['method'=>['required', Rule::in(MetodePembayaran::nama())]], ['method.in'=>'Metode pembayaran tidak dikenal.']);
+    $p = Pembayaran::create(['id_tagihan'=>$tagihan->id_tagihan,'metode'=>$d['method'],'jumlah_bayar'=>$tagihan->jumlah,
       'status_pembayaran'=>'Menunggu','id_transaksi'=>'TRX-'.strtoupper(Str::random(12))]);
-    return view('customer.pay', compact('p'));
+    return redirect()->route('pembayaran.show', $p);
+  }
+  function payShow(Pembayaran $pembayaran){
+    $pel = $pembayaran->tagihan->kontrak->pelanggan; $this->milik($pel);
+    if ($pembayaran->status_pembayaran === 'Berhasil') return redirect()->route('pembayaran.bukti', $pembayaran);
+    return view('customer.pay', ['p'=>$pembayaran,'info'=>MetodePembayaran::detail($pembayaran->metode, $pel->id_pelanggan)]);
   }
   function payResult(Request $r, Pembayaran $pembayaran){
     $this->milik($pembayaran->tagihan->kontrak->pelanggan);
-    $ok = $r->input('hasil') === 'berhasil';
-    $pembayaran->update(['status_pembayaran'=>$ok?'Berhasil':'Gagal','tanggal_bayar'=>$ok?now()->toDateString():null]);
-    if ($ok) $pembayaran->tagihan->update(['status_tagihan'=>'Lunas']);
-    return view('customer.receipt', ['p'=>$pembayaran->fresh('tagihan')]);
+    if ($pembayaran->status_pembayaran !== 'Menunggu') return redirect()->route('pembayaran.show', $pembayaran);
+    if ($r->input('hasil') === 'berhasil') {
+      $pembayaran->update(['status_pembayaran'=>'Berhasil','tanggal_bayar'=>now()->toDateString()]);
+      $pembayaran->tagihan->update(['status_tagihan'=>'Lunas']);
+      return redirect()->route('pembayaran.bukti', $pembayaran);
+    }
+    $pembayaran->update(['status_pembayaran'=>'Gagal','tanggal_bayar'=>null]); // status tagihan tetap Belum dibayar
+    $alasan = collect(['Saldo atau limit tidak mencukupi','Waktu pembayaran habis','Transaksi ditolak oleh penyedia pembayaran (simulasi)'])->random();
+    return redirect()->route('pembayaran.show', $pembayaran)->with('gagal', $alasan);
+  }
+  function receipt(Pembayaran $pembayaran){
+    $this->milik($pembayaran->tagihan->kontrak->pelanggan);
+    return view('customer.receipt', ['p'=>$pembayaran]);
   }
 }

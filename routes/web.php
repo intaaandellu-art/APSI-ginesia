@@ -15,7 +15,9 @@ Route::middleware('auth')->group(function(){
     Route::get('/daftar-pemasangan/{pendaftaran}/terkirim',[CustomerController::class,'regDone'])->name('daftar.sukses');
     Route::get('/tagihan',[CustomerController::class,'bills'])->name('tagihan');
     Route::post('/tagihan/{tagihan}/bayar',[CustomerController::class,'pay'])->name('bayar');
+    Route::get('/pembayaran/{pembayaran}',[CustomerController::class,'payShow'])->name('pembayaran.show');
     Route::post('/pembayaran/{pembayaran}/hasil',[CustomerController::class,'payResult'])->name('bayar.hasil');
+    Route::get('/pembayaran/{pembayaran}/bukti',[CustomerController::class,'receipt'])->name('pembayaran.bukti');
   });
   Route::middleware('role:teknisi')->prefix('teknisi')->name('teknisi.')->group(function(){
     Route::get('/pemasangan',[TechController::class,'index'])->name('index');
