@@ -1,18 +1,19 @@
 <?php
 namespace App\Console\Commands;
-use Illuminate\Console\Command; use App\Models\{Invoice,Registration}; use App\Services\WhatsApp;
+use Illuminate\Console\Command; use App\Models\{Tagihan,PengingatPembayaran}; use App\Services\WhatsApp;
 class KirimPengingat extends Command {
-  protected $signature='ginesia:pengingat'; protected $description='Kirim pengingat WhatsApp tagihan jatuh tempo <= 3 hari atau terlambat';
+  protected $signature='ginesia:pengingat'; protected $description='Kirim pengingat WhatsApp untuk tagihan jatuh tempo dalam 3 hari atau terlambat';
   function handle(): int {
     $n = 0;
-    Invoice::with('user')->where('status','!=','Lunas')->whereDate('due_date','<=',now()->addDays(3))
-      ->where(fn($q)=>$q->whereNull('reminder_sent_at')->orWhere('reminder_sent_at','<',now()->subDays(3)->toDateTimeString()))
-      ->each(function($i) use (&$n){
-        $hp = Registration::where('user_id',$i->user_id)->latest()->value('phone') ?? $i->user->phone;
-        $pesan = "Halo {$i->user->name}, tagihan Wi-Fi Ginesia periode {$i->period} sebesar Rp ".number_format($i->amount,0,',','.')
-               ." jatuh tempo {$i->due_date->translatedFormat('d F Y')}. Bayar di: ".url('/tagihan');
-        if (WhatsApp::kirim($hp,$pesan)) { $i->update(['reminder_sent_at'=>now()->toDateTimeString()]); $n++; }
-      });
+    Tagihan::with('kontrak.pelanggan.pengguna')->where('status_tagihan','!=','Lunas')->whereDate('jatuh_tempo','<=',now()->addDays(3)->toDateString())->each(function ($t) use (&$n) {
+      $baru = PengingatPembayaran::where('id_tagihan',$t->id_tagihan)->where('status_kirim','Terkirim')->whereDate('tanggal_kirim','>',now()->subDays(3)->toDateString())->exists();
+      if ($baru) return;
+      $pel = $t->kontrak->pelanggan;
+      $pesan = "Halo {$pel->pengguna->nama}, tagihan Wi-Fi Ginesia periode {$t->periode} sebesar Rp ".number_format((float)$t->jumlah,0,',','.')." jatuh tempo {$t->jatuh_tempo->translatedFormat('d F Y')}. Bayar di: ".url('/tagihan');
+      $ok = WhatsApp::kirim($pel->nomor_hp, $pesan);
+      PengingatPembayaran::create(['id_tagihan'=>$t->id_tagihan,'tanggal_kirim'=>now()->toDateString(),'saluran'=>'WhatsApp','status_kirim'=>$ok?'Terkirim':'Gagal']);
+      if ($ok) $n++;
+    });
     $this->info("$n pengingat terkirim"); return 0;
   }
 }

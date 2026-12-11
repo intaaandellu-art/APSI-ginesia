@@ -1,49 +1,12 @@
 <?php
-
 namespace App\Models;
-
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-
-class User extends Authenticatable
-{
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
-
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+// Model untuk tabel Pengguna
+class User extends Authenticatable {
+  protected $table='pengguna'; protected $primaryKey='id_pengguna';
+  protected $fillable=['nama','email','kata_sandi','peran']; protected $hidden=['kata_sandi'];
+  public function getAuthPassword(){ return $this->kata_sandi; }
+  public function getRememberTokenName(){ return ''; }
+  function pelanggan(){return $this->hasOne(Pelanggan::class,'id_pengguna','id_pengguna');}
+  function teknisi(){return $this->hasOne(Teknisi::class,'id_pengguna','id_pengguna');}
 }

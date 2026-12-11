@@ -10,8 +10,8 @@ class AuthController extends Controller {
   }
   function registerForm(){ return view('auth.register'); }
   function register(Request $r){
-    $d = $r->validate(['name'=>'required','email'=>'required|email|unique:users','password'=>'required|min:8|confirmed']);
-    $u = User::create(['name'=>$d['name'],'email'=>$d['email'],'password'=>Hash::make($d['password']),'role'=>'pelanggan']);
+    $d = $r->validate(['name'=>'required|max:255','email'=>'required|email|max:100|unique:pengguna,email','password'=>'required|min:8|confirmed']);
+    $u = User::create(['nama'=>$d['name'],'email'=>$d['email'],'kata_sandi'=>Hash::make($d['password']),'peran'=>'pelanggan']);
     Auth::login($u); return redirect()->route('beranda');
   }
   function logout(Request $r){ Auth::logout(); $r->session()->invalidate(); $r->session()->regenerateToken(); return redirect('/masuk'); }
